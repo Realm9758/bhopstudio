@@ -1,0 +1,660 @@
+/* ==========================================================================
+   bhopstudio
+   Concept: the site is a working machine, not a brochure. Interface
+   primitives — panels, header bars, data rows, status — rather than
+   marketing cards. Dense, precise, flat. Borders do the work, not shadows.
+   ========================================================================== */
+
+:root {
+  /* --- Surfaces: warm darks derived from the logo's #17150f ----------- */
+  --bg:        #0e0d0a;
+  --surface:   #16150f;
+  --surface-2: #1d1b15;
+  --raised:    #24221a;
+
+  /* --- Lines ---------------------------------------------------------- */
+  --line:       #f2f3f514;
+  --line-2:     #f2f3f524;
+  --line-solid: #f2f3f533;
+
+  /* --- Text ----------------------------------------------------------- */
+  --fg:    #f2f3f5;
+  --fg-70: #f2f3f5b3;
+  --fg-50: #f2f3f580;
+  --fg-32: #f2f3f552;
+
+  /* --- Accents -------------------------------------------------------- */
+  --accent:      oklch(0.72 0.14 258);
+  --accent-dim:  oklch(0.72 0.14 258 / 0.16);
+  --accent-line: oklch(0.72 0.14 258 / 0.42);
+  --ok:          oklch(0.82 0.15 155);
+  --ok-dim:      oklch(0.82 0.15 155 / 0.14);
+
+  /* --- Type ----------------------------------------------------------- */
+  --sans: var(--font-sans), "Archivo", -apple-system, sans-serif;
+  --mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* --- Metrics -------------------------------------------------------- */
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --max: 1240px;
+  --bar: 3.25rem;
+  --r: 3px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t: 0.28s var(--ease);
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar) + 1.5rem);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-feature-settings: "kern" 1;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; padding: 0; }
+
+::selection { background: var(--accent); color: #0b0a08; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Primitives
+   ========================================================================== */
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  border-top: 1px solid var(--line);
+}
+
+/* Monospace metadata — used for every label, key, number and status. */
+.mono {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--fg-50);
+}
+
+.h2 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+
+.p {
+  color: var(--fg-70);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  max-width: 60ch;
+}
+
+/* --- Status dot ------------------------------------------------------- */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex: none;
+  box-shadow: 0 0 0 3px var(--ok-dim);
+}
+.dot--idle { background: var(--fg-32); box-shadow: none; }
+.dot--run  { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+.dot--live { animation: pulse 2.4s var(--ease) infinite; }
+
+/* --- Panel: the core interface unit ----------------------------------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.panel__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line-2);
+}
+.panel__title {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--fg);
+  letter-spacing: 0.01em;
+}
+.panel__meta {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--fg-32);
+  margin-left: auto;
+}
+.panel__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--line-2);
+  background: var(--surface-2);
+}
+
+/* --- Buttons ---------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.05rem;
+  background: var(--fg);
+  color: #0b0a08;
+  border: 1px solid var(--fg);
+  border-radius: var(--r);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--t), border-color var(--t), color var(--t), opacity var(--t);
+}
+.btn:hover { background: #fff; border-color: #fff; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+
+.btn--line {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--line-solid);
+}
+.btn--line:hover { background: var(--surface-2); border-color: var(--fg-50); }
+
+.btn__caret {
+  color: var(--accent);
+  transition: transform var(--t);
+}
+.btn:hover .btn__caret { transform: translateY(-2px); }
+.btn:not(.btn--line) .btn__caret { color: oklch(0.5 0.16 258); }
+
+/* ==========================================================================
+   Nav
+   ========================================================================== */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--bar);
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-2);
+}
+.nav__in {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.logo {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1.02rem;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  display: inline-flex;
+}
+.logo span {
+  color: var(--accent);
+  display: inline-block;
+  transition: transform var(--t);
+}
+.logo:hover span { transform: translateY(-3px); }
+
+.nav__links {
+  display: flex;
+  gap: 1.4rem;
+  margin-left: 2rem;
+}
+.nav__link {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--fg-50);
+  transition: color var(--t);
+}
+.nav__link:hover { color: var(--fg); }
+
+.nav__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav__status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--fg-50);
+}
+
+@media (max-width: 780px) {
+  .nav__links, .nav__status { display: none; }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  padding-block: clamp(2.75rem, 7vw, 5rem) clamp(3rem, 7vw, 5.5rem);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(2.05rem, 4.6vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero__p {
+  color: var(--fg-70);
+  font-size: clamp(0.95rem, 1.3vw, 1.03rem);
+  line-height: 1.62;
+  max-width: 46ch;
+  margin-top: 1.35rem;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.9rem;
+}
+
+.hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 2.1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--fg-50);
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Live automation panel — the hero's demonstration
+   ========================================================================== */
+
+.run__list { padding: 0.3rem 0; }
+
+.run__row {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.52rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  transition: background var(--t), opacity var(--t);
+}
+.run__row:last-child { border-bottom: 0; }
+
+.run__row[data-state="pending"] { opacity: 0.42; }
+.run__row[data-state="active"]  { background: var(--accent-dim); opacity: 1; }
+.run__row[data-state="done"]    { opacity: 1; }
+
+.run__mark {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--fg-32);
+  text-align: center;
+}
+.run__row[data-state="active"] .run__mark { color: var(--accent); }
+.run__row[data-state="done"]   .run__mark { color: var(--ok); }
+
+.run__label {
+  font-size: 0.83rem;
+  color: var(--fg-70);
+  line-height: 1.35;
+}
+.run__row[data-state="done"] .run__label,
+.run__row[data-state="active"] .run__label { color: var(--fg); }
+
+.run__ms {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--fg-32);
+  font-variant-numeric: tabular-nums;
+}
+
+.run__stat {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--fg-50);
+}
+.run__stat b {
+  color: var(--ok);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.run__note {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: var(--fg-32);
+}
+
+/* The run footer carries three readouts; at narrow widths drop the least
+   important one rather than letting the row crush together. */
+@media (max-width: 460px) {
+  .panel__foot { flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+  .run__note { display: none; }
+}
+
+/* ==========================================================================
+   What I build
+   ========================================================================== */
+
+.sec__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.9rem;
+}
+.sec__head .p { margin-left: auto; max-width: 42ch; font-size: 0.88rem; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* Panels in a pair stretch to equal height and pin their data rows to the
+   bottom, so the row blocks line up across columns regardless of copy length. */
+.grid2 > * { height: 100%; }
+.grid2 .panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.grid2 .rows { margin-top: auto; }
+
+.svc__head { padding: 1.25rem 1.15rem 1.15rem; }
+.svc__title {
+  font-weight: 600;
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+}
+.svc__summary {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  margin-top: 0.4rem;
+}
+.svc__body {
+  color: var(--fg-70);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-top: 0.85rem;
+}
+
+.rows { border-top: 1px solid var(--line-2); }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1rem;
+  padding: 0.72rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  transition: background var(--t);
+}
+.row:last-child { border-bottom: 0; }
+.row:hover { background: var(--surface-2); }
+.row__k {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--fg);
+}
+.row__v { font-size: 0.82rem; color: var(--fg-50); }
+
+@media (max-width: 460px) {
+  .row { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+
+/* ==========================================================================
+   Process — a pipeline, read left to right
+   ========================================================================== */
+
+.pipe {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.pipe__step {
+  background: var(--surface);
+  padding: 1.15rem 1.1rem 1.4rem;
+  transition: background var(--t);
+  position: relative;
+}
+.pipe__step:hover { background: var(--surface-2); }
+.pipe__step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.pipe__step:hover::before { transform: scaleX(1); }
+
+.pipe__k {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.pipe__t {
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  margin-top: 0.7rem;
+}
+.pipe__b {
+  color: var(--fg-50);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 900px) { .pipe { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .pipe { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.about__p + .about__p { margin-top: 1rem; }
+.about__p {
+  color: var(--fg-70);
+  font-size: 0.96rem;
+  line-height: 1.68;
+}
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
+}
+@media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+
+.form { padding: 1.15rem; display: grid; gap: 0.95rem; }
+.field { display: grid; gap: 0.35rem; }
+.field label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--fg-50);
+}
+.field input,
+.field textarea {
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  padding: 0.6rem 0.7rem;
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  transition: border-color var(--t), background var(--t);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--fg-32); }
+.field input:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--accent-line);
+  background: var(--surface);
+}
+.field textarea { resize: vertical; min-height: 6rem; }
+
+.form__foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+.direct { font-family: var(--mono); font-size: 0.72rem; color: var(--fg-32); }
+.direct a { color: var(--fg-70); transition: color var(--t); }
+.direct a:hover { color: var(--accent); }
+
+.note {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 2px;
+  border: 1px solid;
+}
+.note--err { border-color: #e2725b66; color: #ffb3a2; background: #e2725b12; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.done { padding: 1.5rem 1.15rem; }
+.done__t { font-weight: 600; font-size: 1.15rem; letter-spacing: -0.02em; }
+.done__b { color: var(--fg-50); font-size: 0.88rem; margin-top: 0.4rem; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.foot {
+  border-top: 1px solid var(--line-2);
+  padding-block: 1.5rem;
+}
+.foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.foot__meta { font-family: var(--mono); font-size: 0.7rem; color: var(--fg-32); }
+.foot__meta a { color: var(--fg-50); transition: color var(--t); }
+.foot__meta a:hover { color: var(--accent); }
+
+/* ==========================================================================
+   Reveal — hidden state only applies when JS is confirmed running.
+   Without the .js guard a JS failure would leave the page blank.
+   ========================================================================== */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
