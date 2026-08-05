@@ -10,7 +10,7 @@ import { site } from "@/content/site";
  * automation studio's site should visibly run something.
  *
  * Deterministic timings (no Math.random, no Date.now) so server and client
- * markup agree. Honest by construction — the panel is labelled as an example,
+ * markup agree. Honest by construction: the panel is labelled as an example,
  * and under prefers-reduced-motion it renders complete and still.
  */
 

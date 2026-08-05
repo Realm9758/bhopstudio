@@ -1,7 +1,7 @@
 /* ==========================================================================
    bhopstudio
    Concept: the site is a working machine, not a brochure. Interface
-   primitives — panels, header bars, data rows, status — rather than
+   primitives (panels, header bars, data rows, status) rather than
    marketing cards. Dense, precise, flat. Borders do the work, not shadows.
    ========================================================================== */
 
@@ -97,7 +97,7 @@ ul { list-style: none; padding: 0; }
   border-top: 1px solid var(--line);
 }
 
-/* Monospace metadata — used for every label, key, number and status. */
+/* Monospace metadata: every label, key, number and status. */
 .mono {
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -341,7 +341,7 @@ ul { list-style: none; padding: 0; }
 }
 
 /* ==========================================================================
-   Live automation panel — the hero's demonstration
+   Live automation panel: the hero's demonstration
    ========================================================================== */
 
 .run__list { padding: 0.3rem 0; }
@@ -481,7 +481,7 @@ ul { list-style: none; padding: 0; }
 }
 
 /* ==========================================================================
-   Process — a pipeline, read left to right
+   Process: a pipeline, read left to right
    ========================================================================== */
 
 .pipe {
@@ -638,7 +638,7 @@ ul { list-style: none; padding: 0; }
 .foot__meta a:hover { color: var(--accent); }
 
 /* ==========================================================================
-   Reveal — hidden state only applies when JS is confirmed running.
+   Reveal: hidden state only applies when JS is confirmed running.
    Without the .js guard a JS failure would leave the page blank.
    ========================================================================== */
 

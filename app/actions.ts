@@ -13,7 +13,7 @@ function clean(value: FormDataEntryValue | null, limit: number): string {
   return typeof value === "string" ? value.trim().slice(0, limit) : "";
 }
 
-/** Deliberately permissive — just enough to catch typos, not to police addresses. */
+/** Deliberately permissive. Just enough to catch typos, not to police addresses. */
 function looksLikeEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
@@ -41,12 +41,12 @@ export async function sendEnquiry(
 
   const key = process.env.RESEND_API_KEY;
 
-  // Not configured yet — tell the visitor the truth rather than pretending
+  // Not configured yet. Tell the visitor the truth rather than pretending
   // to have sent something into the void.
   if (!key) {
     return {
       status: "error",
-      message: `Email sending isn't switched on yet — please email ${site.email} directly.`,
+      message: `Email sending isn't switched on yet. Please email ${site.email} directly.`,
     };
   }
 
@@ -60,15 +60,15 @@ export async function sendEnquiry(
       from: process.env.CONTACT_FROM ?? "bhopstudio <onboarding@resend.dev>",
       to: process.env.CONTACT_TO ?? site.email,
       replyTo: email,
-      subject: `New enquiry — ${name}${company ? ` (${company})` : ""}`,
+      subject: `New enquiry from ${name}${company ? ` (${company})` : ""}`,
       text: [
         `Name:    ${name}`,
         `Email:   ${email}`,
-        `Company: ${company || "—"}`,
+        `Company: ${company || "not given"}`,
         "",
         message,
         "",
-        "—",
+        "..",
         `Sent from ${site.domain}`,
       ].join("\n"),
     });

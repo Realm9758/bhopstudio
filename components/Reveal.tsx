@@ -7,7 +7,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  *
  * The hidden state lives in CSS under `.js .reveal`, so this only ever needs to
  * add the `is-in` class. If JS fails to load, `.js` is never set and everything
- * renders visible — the content is never trapped behind opacity:0.
+ * renders visible, so the content is never trapped behind opacity:0.
  */
 export default function Reveal({
   children,

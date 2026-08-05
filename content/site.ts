@@ -1,9 +1,9 @@
 /**
- * All site copy lives here. Edit text in this file — never in the components.
+ * All site copy lives here. Edit text in this file, never in the components.
  *
- * ⚠️  CLAIMS NEEDING SIGN-OFF are marked `SIGN-OFF:`.
- *     Confirm each is true for you, or change/delete it.
- *     Nothing here is invented proof — no fake clients, counts, or testimonials.
+ * CLAIMS NEEDING SIGN-OFF are marked `SIGN-OFF:`.
+ * Confirm each is true for you, or change/delete it.
+ * Nothing here is invented proof. No fake clients, counts, or testimonials.
  */
 
 export const site = {
@@ -13,7 +13,7 @@ export const site = {
   url: "https://bhopstudio.com",
 
   meta: {
-    title: "bhopstudio — AI automation & websites",
+    title: "bhopstudio | AI automation & websites",
     description:
       "I build AI automations that handle repetitive admin, and websites designed to bring in work. Years hands-on with AI, direct contact throughout.",
   },
@@ -32,7 +32,7 @@ export const site = {
     ctaSecondary: { label: "What I build", href: "#what" },
   },
 
-  /** The live demo in the hero — a plausible invoice-processing run. */
+  /** The live demo in the hero. A plausible invoice-processing run. */
   demo: {
     title: "invoice_intake",
     subtitle: "example automation",
@@ -58,7 +58,7 @@ export const site = {
         id: "automation",
         title: "AI automation",
         summary: "Systems that handle the work you keep repeating.",
-        body: "Most businesses lose hours every week to work a machine could do — copying data between tools, reading documents, chasing the same emails. I find those tasks and build something that handles them properly, so it keeps working when you're not watching.",
+        body: "Most businesses lose hours every week to work a machine could do: copying data between tools, reading documents, chasing the same emails. I find those tasks and build something that handles them properly, so it keeps working when you're not watching.",
         rows: [
           ["Admin & data entry", "Moved off your desk entirely"],
           ["Document processing", "Invoices, forms, contracts, receipts"],
@@ -70,7 +70,7 @@ export const site = {
         id: "websites",
         title: "Websites",
         summary: "Built around the job the site actually has to do.",
-        body: "A website exists to do something — take bookings, get enquiries, sell. I build fast, modern sites designed around that one job rather than around whatever a template happened to look like. You can update it afterwards without calling me.",
+        body: "A website exists to do something: take bookings, get enquiries, sell. I build fast, modern sites designed around that one job rather than around whatever a template happened to look like. You can update it afterwards without calling me.",
         rows: [
           ["Designed from scratch", "No themes, no page builders"],
           ["Fast and mobile-correct", "Because most visits are on a phone"],
@@ -83,7 +83,7 @@ export const site = {
 
   process: {
     heading: "How it goes",
-    // SIGN-OFF: honest, standard process. No timings claimed — add them only
+    // SIGN-OFF: honest, standard process. No timings are claimed. Add them only
     // if you're confident you can hold to them.
     steps: [
       {
@@ -94,7 +94,7 @@ export const site = {
       {
         k: "scope",
         title: "I scope it",
-        body: "I write up what I'd build, what it does and what it costs. Fixed quote agreed before any work starts — no hourly surprises.",
+        body: "I write up what I'd build, what it does and what it costs. Fixed quote agreed before any work starts. No hourly surprises.",
       },
       {
         k: "build",
@@ -113,12 +113,12 @@ export const site = {
     heading: "Why me",
     body: [
       // SIGN-OFF: based on "I've been using AI for years and have a lot of experience."
-      "I've been working hands-on with AI for years — well before most businesses started paying attention. That matters more than it sounds: the distance between an AI tool that demos beautifully and one that survives a real business is enormous, and knowing where that gap sits is most of what you're paying for.",
+      "I've been working hands-on with AI for years, well before most businesses started paying attention. That matters more than it sounds: the distance between an AI tool that demos beautifully and one that survives a real business is enormous, and knowing where that gap sits is most of what you're paying for.",
       "bhopstudio is deliberately one person. You talk to whoever is writing the code, decisions happen in a message rather than a meeting, and nothing gets passed down a chain of account managers. When a project isn't a good fit for that, I'll tell you.",
     ],
     facts: [
       ["Experience", "Years hands-on with AI"], // SIGN-OFF
-      ["Team size", "One — the person you'll speak to"],
+      ["Team size", "One. You speak to me directly"],
       ["Quotes", "Fixed, agreed before work starts"],
       ["Ownership", "Your accounts, your code, no lock-in"],
     ],
@@ -126,7 +126,7 @@ export const site = {
 
   contact: {
     heading: "Tell me what you're trying to fix",
-    body: "A website that isn't pulling its weight, or a process quietly eating your week — send a few lines and I'll tell you honestly whether I can help.",
+    body: "A website that isn't pulling its weight, or a process quietly eating your week. Send a few lines and I'll tell you honestly whether I can help.",
     fields: {
       name: "Name",
       email: "Email",
@@ -136,7 +136,7 @@ export const site = {
     submit: "Send",
     submitting: "Sending",
     successTitle: "Got it.",
-    successBody: "That's with me now — I'll reply to the address you gave.",
+    successBody: "That's with me now. I'll reply to the address you gave.",
     directLabel: "or email",
   },
 

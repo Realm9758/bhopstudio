@@ -1,6 +1,6 @@
 # bhopstudio.com
 
-Marketing site for bhopstudio — AI automation & website design.
+Marketing site for bhopstudio. AI automation and website design.
 
 Next.js 16 (App Router) · TypeScript · plain CSS custom properties · no UI framework.
 
@@ -19,7 +19,7 @@ npm run build    # production build
 | Path | What |
 |---|---|
 | `content/site.ts` | **All copy.** Edit text here, never in components. |
-| `app/globals.css` | The whole design system — tokens at the top. |
+| `app/globals.css` | The whole design system, tokens at the top. |
 | `app/page.tsx` | Page structure / section order. |
 | `app/actions.ts` | Contact form server action (validation + sending). |
 | `components/RunPanel.tsx` | The looping automation demo in the hero. |
@@ -30,16 +30,16 @@ npm run build    # production build
 ## ⚠️ Claims that need your sign-off
 
 `content/site.ts` marks these with `SIGN-OFF:` comments. Nothing on the site is
-invented proof — there are no fake clients, testimonials or counts — but these
+invented proof, and there are no fake clients, testimonials or counts. But these
 statements are about *you* and need confirming before launch:
 
-- **"Years hands-on with AI"** — from what you told me. Adjust if you'd rather state a number.
-- **"available for work"** (nav status) — change when you're booked up.
-- **"Fixed quote agreed before work starts — no hourly surprises"** — only keep if you'll hold to it.
-- **"Free, and no pitch at the end"** (discovery call) — same.
-- **"Your accounts, your code, no lock-in"** — same.
-- **`~6 hrs/week` in the hero demo** — labelled "illustrative example" on the page. Change or remove if you'd rather not imply a figure.
-- **Footer** — add a company number / registered address if you have one.
+- **"Years hands-on with AI"**: from what you told me. Adjust if you'd rather state a number.
+- **"available for work"** (nav status): change when you're booked up.
+- **"Fixed quote agreed before work starts. No hourly surprises."**: only keep if you'll hold to it.
+- **"Free, and no pitch at the end"** (discovery call): same.
+- **"Your accounts, your code, no lock-in"**: same.
+- **`~6 hrs/week` in the hero demo**: labelled "illustrative example" on the page. Change or remove if you'd rather not imply a figure.
+- **Footer**: add a company number / registered address if you have one.
 
 ---
 
@@ -48,9 +48,9 @@ statements are about *you* and need confirming before launch:
 Until a key is set, the form validates properly and then tells visitors to email
 `raf@bhopstudio.com` directly. It never silently drops a message.
 
-### Stage 1 — working in ~5 minutes, no DNS changes
+### Stage 1: working in ~5 minutes, no DNS changes
 
-1. Sign up at **[resend.com](https://resend.com)** — free tier is 3,000 emails/month.
+1. Sign up at **[resend.com](https://resend.com)**. Free tier is 3,000 emails/month.
    **Sign up using `raf@bhopstudio.com`.** This matters: without a verified
    domain, Resend's shared sender can only deliver to the address on the account.
 2. Create an API key: **API Keys → Create**.
@@ -62,7 +62,7 @@ Until a key is set, the form validates properly and then tells visitors to email
 
 For local testing, put the same key in a `.env.local` file (see `.env.example`).
 
-### Stage 2 — send from your own domain (optional, do it later)
+### Stage 2: send from your own domain (optional, do it later)
 
 Nicer sender address and better deliverability.
 
@@ -95,7 +95,7 @@ Nicer sender address and better deliverability.
 
 The domain is registered at **Squarespace**, DNS served by Squarespace
 nameservers, and there's currently a Squarespace "Coming Soon" page on it.
-You do **not** need to transfer the domain — just change two records.
+You do **not** need to transfer the domain, just change two records.
 
 1. In Vercel: **Project → Settings → Domains** → add `bhopstudio.com` and
    `www.bhopstudio.com`. Vercel shows you the exact record values.
@@ -118,11 +118,11 @@ dig +short MX bhopstudio.com         # must STILL show smtp.google.com
 
 The domain was registered 2026-07-22, so ICANN's 60-day transfer lock lifts
 around **2026-09-20**. After that you could move it to Cloudflare Registrar for
-cheaper renewals. Purely a cost decision — nothing about the site requires it.
+cheaper renewals. Purely a cost decision, nothing about the site requires it.
 
 If you ever move nameservers to Cloudflare, **recreate the MX and SPF records
 there first**, and set the website records to **DNS only (grey cloud)**, not
-Proxied — proxying in front of Vercel causes redirect loops.
+Proxied, because proxying in front of Vercel causes redirect loops.
 
 ---
 

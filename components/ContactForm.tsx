@@ -55,7 +55,7 @@ export default function ContactForm() {
         <textarea id="message" name="message" rows={5} required />
       </div>
 
-      {/* Honeypot — hidden from people, and from screen readers. */}
+      {/* Honeypot: hidden from people, and from screen readers. */}
       <div className="hp" aria-hidden="true">
         <label htmlFor="company_url">Leave this empty</label>
         <input id="company_url" name="company_url" type="text" tabIndex={-1} autoComplete="off" />

@@ -3,7 +3,7 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-/** Reading and headline face — a sturdy grotesque, tight at display sizes. */
+/** Reading and headline face. A sturdy grotesque, tight at display sizes. */
 const sans = Archivo({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -11,7 +11,7 @@ const sans = Archivo({
   display: "swap",
 });
 
-/** The wordmark face — every label, key, number and status. */
+/** The wordmark face. Every label, key, number and status. */
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
