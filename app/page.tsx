@@ -213,6 +213,11 @@ export default function Home() {
         <div className="wrap foot__in">
           <Logo href="#" />
           <p className="foot__meta">{site.footer.note}</p>
+          {site.products.map((p) => (
+            <p className="foot__meta" key={p.href}>
+              <a href={p.href}>{p.label}</a>, {p.description}
+            </p>
+          ))}
           <p className="foot__meta">
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>

@@ -140,6 +140,21 @@ export const site = {
     directLabel: "or email",
   },
 
+  /**
+   * Things built here that live at their own path on this domain.
+   *
+   * This is also the only crawlable route into them. Search engines find pages
+   * by following links, and /redock had none pointing at it from anywhere on
+   * bhopstudio.com, so it was effectively invisible to Google.
+   */
+  products: [
+    {
+      label: "Redock",
+      href: "/redock",
+      description: "a macOS window manager",
+    },
+  ],
+
   footer: {
     note: "AI automation & websites.",
     // SIGN-OFF: add company number / registered address here if you have one.
