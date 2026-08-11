@@ -1,35 +1,37 @@
 import type { NextConfig } from "next";
 
 /**
- * Redock is a separate Vercel project, served under this domain at
- * /redock rather than on its own domain or a subdomain.
+ * Products live under this domain at a path rather than on their own domains
+ * or subdomains.
  *
  * Why a subdirectory: a subdomain would have to earn its own search authority
- * from zero, while a path inherits bhopstudio.com's. That matters in this
- * category — the competing window managers are almost all on brand-new domains,
- * so the age of this one is the main SEO advantage the product has.
+ * from zero, while a path inherits bhopstudio.com's. That matters in these
+ * categories, where the competitors are almost all on brand-new domains, so
+ * the age of this one is the main SEO advantage the products have.
  *
- * The upstream project sets a matching `basePath`, so the prefix is present on
- * both sides of the rewrite. Two rules are required: the wildcard does not
- * match the bare root, so `/redock` itself needs its own.
+ * Each upstream project sets a matching `basePath`, so the prefix is present
+ * on both sides of the rewrite. Two rules are required per product: the
+ * wildcard does not match the bare root, so `/redock` itself needs its own.
  */
-const WINDOW_SNAP_UPSTREAM = "https://window-snap-pro-site.vercel.app";
-const WINDOW_SNAP_PATH = "/redock";
+const ZONES: { path: string; upstream: string }[] = [
+  { path: "/redock", upstream: "https://window-snap-pro-site.vercel.app" },
+  { path: "/ironclad", upstream: "https://isthisvibecoded-one.vercel.app" },
+];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
   async rewrites() {
-    return [
+    return ZONES.flatMap(({ path, upstream }) => [
       {
-        source: WINDOW_SNAP_PATH,
-        destination: `${WINDOW_SNAP_UPSTREAM}${WINDOW_SNAP_PATH}`,
+        source: path,
+        destination: `${upstream}${path}`,
       },
       {
-        source: `${WINDOW_SNAP_PATH}/:path*`,
-        destination: `${WINDOW_SNAP_UPSTREAM}${WINDOW_SNAP_PATH}/:path*`,
+        source: `${path}/:path*`,
+        destination: `${upstream}${path}/:path*`,
       },
-    ];
+    ]);
   },
 };
 
