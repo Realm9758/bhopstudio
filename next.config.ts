@@ -21,17 +21,35 @@ const ZONES: { path: string; upstream: string }[] = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
+  /**
+   * `beforeFiles`, not the default `afterFiles`.
+   *
+   * A bare array is `afterFiles`, which runs only once the filesystem and
+   * static-asset routes have declined the request. That is fine for a zone's
+   * pages, but it loses the zone's build output: a request for
+   * /ironclad/_next/static/immutable/... is claimed by this project's own
+   * static handling and answered with a 404 before the rewrite is consulted,
+   * so the child renders unstyled.
+   *
+   * `beforeFiles` is checked ahead of all of that, so anything under a zone
+   * prefix reaches the zone regardless of what it looks like. Nothing in this
+   * project is served from those prefixes, so there is nothing to shadow.
+   */
   async rewrites() {
-    return ZONES.flatMap(({ path, upstream }) => [
-      {
-        source: path,
-        destination: `${upstream}${path}`,
-      },
-      {
-        source: `${path}/:path*`,
-        destination: `${upstream}${path}/:path*`,
-      },
-    ]);
+    return {
+      beforeFiles: ZONES.flatMap(({ path, upstream }) => [
+        {
+          source: path,
+          destination: `${upstream}${path}`,
+        },
+        {
+          source: `${path}/:path*`,
+          destination: `${upstream}${path}/:path*`,
+        },
+      ]),
+      afterFiles: [],
+      fallback: [],
+    };
   },
 };
 
