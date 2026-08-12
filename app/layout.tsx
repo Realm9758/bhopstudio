@@ -38,6 +38,14 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  /*
+    Proof of domain control for the Ironclad zone at /ironclad. The check reads
+    the server-rendered <head> of the bare origin, so this belongs in the root
+    layout's metadata rather than anywhere under the zone's own prefix.
+  */
+  other: {
+    "vibecoded-verification": "29204ab75765f7df7f6d8e5571750e681c0f",
+  },
 };
 
 export const viewport = {
