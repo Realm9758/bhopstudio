@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     layout's metadata rather than anywhere under the zone's own prefix.
   */
   other: {
-    "vibecoded-verification": "29204ab75765f7df7f6d8e5571750e681c0f",
+    "vibecoded-verification": "8d255fc3a81eb53967d5e6cb60651ae2fe3b",
   },
 };
 
