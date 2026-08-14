@@ -9,15 +9,22 @@ import { site } from "@/content/site";
  * deployment. Both sitemaps are declared here because a sitemap reference is
  * only honoured from the robots.txt of the host it sits on.
  *
- * Nothing is disallowed. There is no private area on this site, and blanket
+ * No PAGE is disallowed. There is no private area on this site, and blanket
  * Disallow rules are the usual way a small site accidentally de-indexes itself.
  * The pages under /redock that should stay out of search say so with their own
  * noindex tag, which is the correct tool: a Disallow would stop the crawler
  * reading that tag at all.
+ *
+ * /redock/api/ is the one exception, and it is not a page. Its noindex is an
+ * X-Robots-Tag header, so a crawler has to fetch the endpoint to learn it
+ * should not be there — and fetching /redock/api/download IS a counted
+ * download that 302s to the installer. Crawlers were pulling the DMG on every
+ * recrawl and the download figure was mostly bots. Nothing under /api serves
+ * content a search result could ever want, so Disallow is safe here.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/" }],
+    rules: [{ userAgent: "*", allow: "/", disallow: "/redock/api/" }],
     sitemap: [`${site.url}/sitemap.xml`, `${site.url}/redock/sitemap.xml`],
     host: site.url,
   };
