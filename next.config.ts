@@ -16,6 +16,7 @@ import type { NextConfig } from "next";
 const ZONES: { path: string; upstream: string }[] = [
   { path: "/redock", upstream: "https://window-snap-pro-site.vercel.app" },
   { path: "/ironclad", upstream: "https://isthisvibecoded-one.vercel.app" },
+  { path: "/uptide", upstream: "https://uptide-site.vercel.app" },
 ];
 
 const nextConfig: NextConfig = {
