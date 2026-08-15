@@ -24,11 +24,11 @@ import { site } from "@/content/site";
  */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/redock/api/", "/uptide/api/"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/redock/api/", "/floodtide/api/"] }],
     sitemap: [
       `${site.url}/sitemap.xml`,
       `${site.url}/redock/sitemap.xml`,
-      `${site.url}/uptide/sitemap.xml`,
+      `${site.url}/floodtide/sitemap.xml`,
     ],
     host: site.url,
   };
