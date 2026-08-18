@@ -36,6 +36,21 @@ const nextConfig: NextConfig = {
    * prefix reaches the zone regardless of what it looks like. Nothing in this
    * project is served from those prefixes, so there is nothing to shadow.
    */
+  /**
+   * The product that lived at /uptide is Floodtide now. Old search results
+   * and links must land on the new name with a permanent redirect, so the
+   * engines transfer the URLs instead of serving dead 404s under the old
+   * brand. Path-preserving: the page names survived the rename, and a
+   * redirect into Floodtide's 404 still tells the engines the old URL is
+   * gone for good.
+   */
+  async redirects() {
+    return [
+      { source: "/uptide", destination: "/floodtide", permanent: true },
+      { source: "/uptide/:path*", destination: "/floodtide/:path*", permanent: true },
+    ];
+  },
+
   async rewrites() {
     return {
       beforeFiles: ZONES.flatMap(({ path, upstream }) => [
