@@ -1,9 +1,10 @@
 /**
  * All site copy lives here. Edit text in this file, never in the components.
  *
- * CLAIMS NEEDING SIGN-OFF are marked `SIGN-OFF:`.
- * Confirm each is true for you, or change/delete it.
- * Nothing here is invented proof. No fake clients, counts, or testimonials.
+ * Every Floodtide fact below comes from the Floodtide site itself
+ * (lib/commercial.json and the hero on bhopstudio.com/floodtide). When the
+ * price, the trial or the requirements change there, change them here too.
+ * Nothing here is invented proof: no reviews, no counts, no customers.
  */
 
 export const site = {
@@ -13,152 +14,92 @@ export const site = {
   url: "https://bhopstudio.com",
 
   meta: {
-    title: "bhopstudio | AI automation & websites",
+    title: "bhopstudio | Mac apps by one person",
     description:
-      "I build AI automations that handle repetitive admin, and websites designed to bring in work. Years hands-on with AI, direct contact throughout.",
+      "I make small, careful Mac apps. The first one is Floodtide, which keeps the apps on your Mac up to date from one place.",
   },
-
-  nav: [
-    { label: "Work", href: "#what" },
-    { label: "Process", href: "#process" },
-    { label: "About", href: "#about" },
-  ],
 
   hero: {
-    status: "available for work", // SIGN-OFF: change when you're booked up
-    headline: "Stop doing the work a computer should be doing.",
-    body: "I build AI automations that take the repetitive admin off your plate, and websites designed to bring work in. One person, years deep in this, talking to you directly the whole way.",
-    ctaPrimary: { label: "Start a project", href: "#contact" },
-    ctaSecondary: { label: "What I build", href: "#what" },
-  },
-
-  /** The live demo in the hero. A plausible invoice-processing run. */
-  demo: {
-    title: "invoice_intake",
-    subtitle: "example automation",
-    tasks: [
-      "Watch inbox for supplier invoices",
-      "Read the PDF, pull out line items",
-      "Match against the purchase order",
-      "Flag anything that doesn't line up",
-      "File it into the accounts system",
-      "Reply to confirm it's received",
-    ],
-    footerLabel: "manual time saved",
-    footerValue: "~6 hrs/week", // SIGN-OFF: illustrative example, not a promise
-    footerNote: "illustrative example",
-  },
-
-  what: {
-    heading: "What I build",
-    intro:
-      "Two services. They work well together, but plenty of clients only ever need one.",
-    items: [
-      {
-        id: "automation",
-        title: "AI automation",
-        summary: "Systems that handle the work you keep repeating.",
-        body: "Most businesses lose hours every week to work a machine could do: copying data between tools, reading documents, chasing the same emails. I find those tasks and build something that handles them properly, so it keeps working when you're not watching.",
-        rows: [
-          ["Admin & data entry", "Moved off your desk entirely"],
-          ["Document processing", "Invoices, forms, contracts, receipts"],
-          ["AI assistants", "Trained on your own documents"],
-          ["Tool integrations", "Connecting what you already pay for"],
-        ],
-      },
-      {
-        id: "websites",
-        title: "Websites",
-        summary: "Built around the job the site actually has to do.",
-        body: "A website exists to do something: take bookings, get enquiries, sell. I build fast, modern sites designed around that one job rather than around whatever a template happened to look like. You can update it afterwards without calling me.",
-        rows: [
-          ["Designed from scratch", "No themes, no page builders"],
-          ["Fast and mobile-correct", "Because most visits are on a phone"],
-          ["Findable", "Built so search engines can read it"],
-          ["Yours to run", "Straightforward to update"],
-        ],
-      },
-    ],
-  },
-
-  process: {
-    heading: "How it goes",
-    // SIGN-OFF: honest, standard process. No timings are claimed. Add them only
-    // if you're confident you can hold to them.
-    steps: [
-      {
-        k: "talk",
-        title: "We talk",
-        body: "A call to work out what you do, where the time goes, and whether I'm actually useful to you. Free, and no pitch at the end.",
-      },
-      {
-        k: "scope",
-        title: "I scope it",
-        body: "I write up what I'd build, what it does and what it costs. Fixed quote agreed before any work starts. No hourly surprises.",
-      },
-      {
-        k: "build",
-        title: "I build it",
-        body: "You see it as it comes together instead of waiting for a reveal. Changing your mind partway through is normal, not a problem.",
-      },
-      {
-        k: "handover",
-        title: "You own it",
-        body: "It goes live, you get everything, and I show you how it works. Your accounts, your code, no lock-in.",
-      },
-    ],
-  },
-
-  about: {
-    heading: "Why me",
-    body: [
-      // SIGN-OFF: based on "I've been using AI for years and have a lot of experience."
-      "I've been working hands-on with AI for years, well before most businesses started paying attention. That matters more than it sounds: the distance between an AI tool that demos beautifully and one that survives a real business is enormous, and knowing where that gap sits is most of what you're paying for.",
-      "bhopstudio is deliberately one person. You talk to whoever is writing the code, decisions happen in a message rather than a meeting, and nothing gets passed down a chain of account managers. When a project isn't a good fit for that, I'll tell you.",
-    ],
-    facts: [
-      ["Experience", "Years hands-on with AI"], // SIGN-OFF
-      ["Team size", "One. You speak to me directly"],
-      ["Quotes", "Fixed, agreed before work starts"],
-      ["Ownership", "Your accounts, your code, no lock-in"],
-    ],
-  },
-
-  contact: {
-    heading: "Tell me what you're trying to fix",
-    body: "A website that isn't pulling its weight, or a process quietly eating your week. Send a few lines and I'll tell you honestly whether I can help.",
-    fields: {
-      name: "Name",
-      email: "Email",
-      company: "Business (optional)",
-      message: "What are you trying to solve?",
-    },
-    submit: "Send",
-    submitting: "Sending",
-    successTitle: "Got it.",
-    successBody: "That's with me now. I'll reply to the address you gave.",
-    directLabel: "or email",
+    /** The part of the headline printed in shelf-ticket yellow. */
+    headline: ["I make", "Mac apps."],
+    body: "bhopstudio is one person building small utilities for the Mac. Each one does a single job and tells you plainly what it is doing.",
+    turn: { front: "Turn the box over", back: "Turn it back" },
   },
 
   /**
-   * Things built here that live at their own path on this domain.
+   * The apps, one box each. The homepage renders every entry as a box on the
+   * shelf, so adding an app is adding an entry here.
    *
-   * This is also the only crawlable route into them. Search engines find pages
-   * by following links, and /redock had none pointing at it from anywhere on
-   * bhopstudio.com, so it was effectively invisible to Google.
+   * Each href is an absolute path on this domain, served by that app's own
+   * deployment through ZONES in next.config.ts. Anything added here must be
+   * added there too, or the link points at a 404. These links are also the
+   * only crawlable route into the product paths, which is why they sit on the
+   * homepage rather than behind a menu.
    */
-  products: [
+  apps: [
     {
-      label: "Redock",
-      href: "/redock",
-      description: "a macOS window manager",
+      id: "floodtide",
+      name: "Floodtide",
+      href: "/floodtide",
+      icon: "/floodtide-icon.webp",
+      /** The printed art behind the box front's live text (scripts/make-textures.py). */
+      boxArt: "/tex/floodtide-front.webp",
+      tagline: "Keeps the apps on your Mac up to date, from one place.",
+      summary:
+        "A Mac app updater. It checks each app against its own update source, whether that is Sparkle, Homebrew or GitHub, and updates the ones you choose. There is no hand-kept database to go stale.",
+      cta: "See Floodtide",
+      platform: "for macOS 13 or later",
+      sticker: ["Try it free", "14 days"],
+      sources: ["Sparkle", "Homebrew", "GitHub"],
+      price: "£10.99",
+      priceNote: "once, for 3 Macs",
+      ticketNote: "14-day free trial, no card",
+      back: {
+        headline: "Every app. Its own update source.",
+        screenshot: {
+          src: "/floodtide-updates.webp",
+          alt: "Floodtide's Updates page: 15 updates ready, two needing attention, thirteen it can handle without asking.",
+          width: 1400,
+          height: 880,
+        },
+        points: [
+          "Finds outdated apps across every source at once",
+          "Updates the ones you pick, together",
+          "Keeps a backup you can restore",
+        ],
+        requirements: [
+          ["Runs on", "macOS 13 Ventura or later"],
+          ["Chips", "Apple silicon and Intel"],
+          ["Licence", "£10.99 once, 3 Macs, all 1.x updates"],
+          ["Trial", "14 days, no card or account"],
+        ],
+      },
     },
   ],
 
+  /**
+   * The Read Me First card. The note is Raf's, in the first person. The
+   * release note is quoted verbatim from Floodtide 1.2.11, the current build
+   * when this page was written; swap it for a newer one when you like, but
+   * keep it a real one.
+   */
+  readme: {
+    title: "Read me first",
+    note: [
+      "I'm Raf, and bhopstudio is me. One person, so whoever wrote the app is whoever reads your email.",
+      "My rule is that an app should always tell you what it is doing and why. The release notes follow the same rule: they say plainly what was broken, even when the mistake was mine.",
+    ],
+    sign: "Raf",
+    quoteLabel: "From the Floodtide 1.2.11 release notes",
+    quote:
+      "Show in Homebrew selects the package. It never did: moving to the Homebrew page cleared the selection the command had just made, so the command opened the page and then showed nothing.",
+    more: { label: "Read every release note", href: "/floodtide/changelog" },
+  },
+
   footer: {
-    note: "AI automation & websites.",
-    // SIGN-OFF: add company number / registered address here if you have one.
+    note: "Mac apps by one person.",
   },
 } as const;
 
 export type Site = typeof site;
+export type App = (typeof site.apps)[number];

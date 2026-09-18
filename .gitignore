@@ -10,3 +10,7 @@ build
 next-env.d.ts
 *.tsbuildinfo
 .env*
+
+# impeccable working files
+.impeccable/shots/
+.impeccable/refs/

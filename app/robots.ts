@@ -17,7 +17,7 @@ import { site } from "@/content/site";
  *
  * /redock/api/ is the one exception, and it is not a page. Its noindex is an
  * X-Robots-Tag header, so a crawler has to fetch the endpoint to learn it
- * should not be there — and fetching /redock/api/download IS a counted
+ * should not be there, and fetching /redock/api/download IS a counted
  * download that 302s to the installer. Crawlers were pulling the DMG on every
  * recrawl and the download figure was mostly bots. Nothing under /api serves
  * content a search result could ever want, so Disallow is safe here.

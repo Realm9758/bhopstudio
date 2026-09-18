@@ -1,11 +1,12 @@
 import { site } from "@/content/site";
+import { Caret } from "@/components/Icons";
 
-/** The wordmark. The caret is the brand, and it lifts on hover. */
-export default function Logo({ href = "/" }: { href?: string }) {
+/** The wordmark: bhop^studio, the caret raised between the two halves. */
+export default function Logo({ href = "/", className = "" }: { href?: string; className?: string }) {
   return (
-    <a className="logo" href={href} aria-label={`${site.name} home`}>
+    <a className={`logo ${className}`} href={href} aria-label={`${site.name} home`}>
       bhop
-      <span aria-hidden="true">^</span>
+      <Caret className="logo__caret" />
       studio
     </a>
   );

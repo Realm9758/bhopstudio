@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-18T15:43:01+00:00",
+  "title": "Design System: bhopstudio",
+  "extensions": {
+    "colorMeta": {
+      "steel": {
+        "role": "primary",
+        "displayName": "Shelf Steel",
+        "canonical": "oklch(18.5% 0.004 129)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242523",
+          "#414240",
+          "#60625f",
+          "#818380",
+          "#a4a5a3",
+          "#c8cac7",
+          "#edefec"
+        ]
+      },
+      "steel-3": {
+        "role": "primary",
+        "displayName": "Hover Steel",
+        "canonical": "oklch(30.1% 0.008 138)",
+        "tonalRamp": [
+          "#090c09",
+          "#232622",
+          "#40433f",
+          "#5f625e",
+          "#80837f",
+          "#a3a6a1",
+          "#c7cac5",
+          "#ecf0ea"
+        ]
+      },
+      "steel-edge": {
+        "role": "primary",
+        "displayName": "Channel Edge",
+        "canonical": "oklch(41.0% 0.012 140)",
+        "tonalRamp": [
+          "#090c08",
+          "#222721",
+          "#3f443e",
+          "#5e635d",
+          "#7f847e",
+          "#a1a7a0",
+          "#c5cbc4",
+          "#eaf1e9"
+        ]
+      },
+      "ticket": {
+        "role": "secondary",
+        "displayName": "Ticket Yellow",
+        "canonical": "oklch(87.9% 0.162 91)",
+        "tonalRamp": [
+          "#120a00",
+          "#302300",
+          "#533f00",
+          "#785e00",
+          "#a07e00",
+          "#c7a00b",
+          "#f1c429",
+          "#ffea5c"
+        ]
+      },
+      "ft-1": {
+        "role": "tertiary",
+        "displayName": "Floodtide Blue, light",
+        "canonical": "oklch(69.2% 0.143 264)",
+        "tonalRamp": [
+          "#00003b",
+          "#001769",
+          "#173a8c",
+          "#355cb1",
+          "#557fd7",
+          "#76a2fe",
+          "#adc9ff",
+          "#e3efff"
+        ]
+      },
+      "ft-2": {
+        "role": "tertiary",
+        "displayName": "Floodtide Blue",
+        "canonical": "oklch(56.0% 0.188 266)",
+        "tonalRamp": [
+          "#020039",
+          "#08007e",
+          "#152ea4",
+          "#3054ca",
+          "#4e78f1",
+          "#79a0ff",
+          "#aec8ff",
+          "#e5efff"
+        ]
+      },
+      "ft-3": {
+        "role": "tertiary",
+        "displayName": "Floodtide Blue, deep",
+        "canonical": "oklch(47.2% 0.190 268)",
+        "tonalRamp": [
+          "#020039",
+          "#0c007f",
+          "#1a2da4",
+          "#3353cb",
+          "#5177f2",
+          "#7b9fff",
+          "#afc8ff",
+          "#e4eeff"
+        ]
+      },
+      "ft-4": {
+        "role": "tertiary",
+        "displayName": "Floodtide Blue, shade",
+        "canonical": "oklch(40.4% 0.161 268)",
+        "tonalRamp": [
+          "#03003b",
+          "#0a0b71",
+          "#1e3496",
+          "#3a57bb",
+          "#587ae2",
+          "#7da0ff",
+          "#b1c8ff",
+          "#e5eeff"
+        ]
+      },
+      "wall": {
+        "role": "neutral",
+        "displayName": "Grey-Green Wall",
+        "canonical": "oklch(87.8% 0.013 138)",
+        "tonalRamp": [
+          "#090c07",
+          "#222721",
+          "#3f443d",
+          "#5e635c",
+          "#7f847d",
+          "#a1a79f",
+          "#c5cbc3",
+          "#eaf1e8"
+        ]
+      },
+      "peg": {
+        "role": "neutral",
+        "displayName": "Painted Hardboard",
+        "canonical": "oklch(92.9% 0.010 131)",
+        "tonalRamp": [
+          "#0a0c08",
+          "#232621",
+          "#40433e",
+          "#5f625c",
+          "#80847d",
+          "#a3a6a0",
+          "#c7cbc4",
+          "#ecf0e9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Print Ink",
+        "canonical": "oklch(18.5% 0.004 129)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242523",
+          "#414240",
+          "#60625f",
+          "#818380",
+          "#a4a5a3",
+          "#c8cac7",
+          "#edefec"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "oklch(39.8% 0.014 141)",
+        "tonalRamp": [
+          "#080d07",
+          "#212720",
+          "#3e443d",
+          "#5d635c",
+          "#7e857d",
+          "#a0a79f",
+          "#c4ccc3",
+          "#eaf1e8"
+        ]
+      },
+      "sign-ink": {
+        "role": "neutral",
+        "displayName": "Sign Ink",
+        "canonical": "oklch(95.4% 0.010 126)",
+        "tonalRamp": [
+          "#0a0c08",
+          "#242621",
+          "#41433d",
+          "#60625c",
+          "#81837d",
+          "#a3a6a0",
+          "#c7cac4",
+          "#edf0e9"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Leaflet Paper",
+        "canonical": "oklch(98.6% 0.004 122)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#414240",
+          "#61625f",
+          "#828380",
+          "#a4a5a3",
+          "#c8c9c7",
+          "#eeefec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The H1 on the header sign only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "An app's name in its bay; the leaflet heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Button labels."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The studio intro in the plain bay."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading copy, in the Mac system face."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Printed small matter on boxes and the ticket, condensed uppercase."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "The price on the ticket only, condensed black with tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sign-cast",
+        "value": "0 16px 24px -14px rgb(18 19 17 / 0.55)",
+        "purpose": "The header sign over the bays."
+      },
+      {
+        "name": "lip-cast",
+        "value": "0 26px 30px -18px rgb(18 19 17 / 0.55)",
+        "purpose": "The shelf lip onto the wall below."
+      },
+      {
+        "name": "bay-recess",
+        "value": "inset 0 18px 22px -16px rgb(18 19 17 / 0.4)",
+        "purpose": "Top edge of each back panel, under the sign."
+      },
+      {
+        "name": "stamped-button",
+        "value": "0 1px 0 rgb(255 255 255 / 0.12) inset, 0 6px 14px -6px rgb(18 19 17 / 0.55)",
+        "purpose": "The primary button."
+      },
+      {
+        "name": "leaflet",
+        "value": "0 2px 3px rgb(18 19 17 / 0.12), 0 28px 44px -20px rgb(18 19 17 / 0.4)",
+        "purpose": "Paper resting just off the wall."
+      },
+      {
+        "name": "printed-object",
+        "value": "drop-shadow(0 5px 6px rgb(18 19 17 / 0.3))",
+        "purpose": "Sticker and icon on a box front (filter)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every state change: caret lift, icon nudge, box turn and settle."
+      },
+      {
+        "name": "box-turn",
+        "value": "--a 1s var(--out)",
+        "purpose": "The box turning between its resting angles (20 and 170 degrees); the shrink-wrap glare follows the same property."
+      },
+      {
+        "name": "box-settle",
+        "value": "settle 1.25s var(--out) 0.2s backwards",
+        "purpose": "The box set down on the shelf on load, from 64 degrees and 26px up."
+      },
+      {
+        "name": "hover-nudge",
+        "value": "transform 0.35s var(--out)",
+        "purpose": "Arrow 3px right, turn icon 180 degrees, caret up."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Under prefers-reduced-motion the box neither settles nor transitions and hover nudges stop."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stacked",
+        "value": "980px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Stamped steel; the one action that leaves for the app's page.",
+      "html": "<a class=\"ds-btn\" href=\"#\">See Floodtide<svg class=\"ds-btn__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:3px;background:var(--steel,#121311);color:var(--sign-ink,#eef1ea);font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-weight:700;font-variation-settings:'wdth' 108;font-size:1rem;letter-spacing:.005em;text-decoration:none;box-shadow:0 1px 0 rgb(255 255 255/.12) inset,0 6px 14px -6px rgb(18 19 17/.55);transition:background-color .2s,color .2s,transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:var(--steel-3,#2c2f2b);color:var(--ticket,#ffd23f)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--ink,#121311);outline-offset:3px}.ds-btn__icon{width:20px;height:20px;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn:hover .ds-btn__icon{transform:translateX(3px)}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Ink-stroked; the local action, turning the box over.",
+      "html": "<button class=\"ds-btn-line\" type=\"button\"><svg class=\"ds-btn-line__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><path d=\"M4.5 10.5a8 3.6 0 0 1 15 0\"/><path d=\"M16.5 7.6l3 2.9-3.9 1\"/><path d=\"M19.5 13.5a8 3.6 0 0 1-15 0\"/><path d=\"M7.5 16.4l-3-2.9 3.9-1\"/></svg>Turn the box over</button>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;border-radius:3px;background:transparent;color:var(--ink,#121311);box-shadow:inset 0 0 0 2px var(--ink,#121311);font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-weight:700;font-variation-settings:'wdth' 108;font-size:1rem;cursor:pointer;transition:background-color .2s,color .2s,transform .2s}.ds-btn-line:hover{background:var(--ink,#121311);color:var(--sign-ink,#eef1ea)}.ds-btn-line:active{transform:translateY(1px)}.ds-btn-line:focus-visible{outline:3px solid var(--ink,#121311);outline-offset:3px}.ds-btn-line__icon{width:20px;height:20px;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn-line:hover .ds-btn-line__icon{transform:rotate(180deg)}"
+    },
+    {
+      "name": "Header Sign",
+      "kind": "nav",
+      "refersTo": "header-sign",
+      "description": "Brushed steel sign across the unit: wordmark, email, and the H1 with its yellow phrase.",
+      "html": "<header class=\"ds-sign\"><div class=\"ds-sign__row\"><a class=\"ds-logo\" href=\"#\">bhop<svg class=\"ds-caret\" viewBox=\"0 0 24 16\"><path d=\"M3 14 L12 3 L21 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"/></svg>studio</a><a class=\"ds-sign__mail\" href=\"#\">raf@bhopstudio.com</a></div><h1 class=\"ds-sign__h1\">I make <span>Mac apps.</span></h1></header>",
+      "css": ".ds-sign{position:relative;background:linear-gradient(180deg,rgb(255 255 255/.07),transparent 30%),url('/tex/steel.webp') 0 0 / 512px 128px, var(--steel, #121311);color:var(--sign-ink,#eef1ea);padding:20px 32px 40px;box-shadow:0 16px 24px -14px rgb(18 19 17/.55)}.ds-sign::after{content:'';position:absolute;inset:auto 0 0;height:7px;background:linear-gradient(180deg,#474c46,#1d1f1c 60%,#0a0b0a)}.ds-sign__row{display:flex;justify-content:space-between;align-items:center;gap:16px}.ds-logo{display:inline-flex;align-items:baseline;font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-weight:750;font-variation-settings:'wdth' 112;font-size:1.15rem;color:inherit;text-decoration:none;line-height:1}.ds-caret{width:.72em;height:.48em;margin:0 .06em;align-self:center;transform:translateY(-.22em);color:var(--ticket,#ffd23f);transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-logo:hover .ds-caret{transform:translateY(-.4em)}.ds-sign__mail{font-size:.95rem;color:rgb(238 241 234/.78);text-decoration:none;transition:color .2s}.ds-sign__mail:hover{color:var(--ticket,#ffd23f)}.ds-sign a:focus-visible{outline:3px solid var(--ticket,#ffd23f);outline-offset:3px}.ds-sign__h1{margin:36px 0 0;font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-weight:820;font-variation-settings:'wdth' 122;font-size:clamp(2.7rem,7.2vw,6rem);line-height:.94;letter-spacing:-.03em}.ds-sign__h1 span{color:var(--ticket,#ffd23f)}"
+    },
+    {
+      "name": "Price Ticket",
+      "kind": "chip",
+      "refersTo": "price-ticket",
+      "description": "One app's label printed on the lip's yellow strip: name and terms, price, what it buys.",
+      "html": "<div class=\"ds-lip\"><div class=\"ds-ticket\"><p class=\"ds-ticket__id\"><span class=\"ds-ticket__name\">Floodtide</span><span class=\"ds-ticket__trial\">14-day free trial, no card</span></p><p class=\"ds-ticket__price\">£10.99</p><p class=\"ds-ticket__note\">once, for 3 Macs</p></div></div>",
+      "css": ".ds-lip{position:relative;height:92px;background:url('/tex/steel.webp') 0 0 / 512px 128px, var(--steel, #121311);display:flex;justify-content:center}.ds-lip::after{content:'';position:absolute;left:0;right:0;top:14px;height:64px;background:linear-gradient(180deg,rgb(255 255 255/.45),transparent 22%,transparent 78%,rgb(0 0 0/.12)),var(--ticket,#ffd23f);box-shadow:inset 0 2px 3px rgb(18 19 17/.35),inset 0 -1px 0 rgb(18 19 17/.25)}.ds-ticket{position:relative;z-index:1;display:flex;align-items:center;gap:16px;height:64px;margin-top:14px;padding:0 20px;color:var(--ink,#121311);font-variant-numeric:tabular-nums lining-nums;background:linear-gradient(90deg,rgb(18 19 17/.5) 0 1px,transparent 1px calc(100% - 1px),rgb(18 19 17/.5) calc(100% - 1px))}.ds-ticket p{margin:0}.ds-ticket__id{display:flex;flex-direction:column;gap:3px;padding-right:16px;border-right:2px solid var(--ink,#121311)}.ds-ticket__name{font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-variation-settings:'wdth' 84;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;line-height:1}.ds-ticket__trial{font-size:12px;font-weight:550;line-height:1.2;max-width:14ch}.ds-ticket__price{font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-variation-settings:'wdth' 70;font-weight:900;font-size:48px;line-height:1;letter-spacing:-.02em}.ds-ticket__note{max-width:7ch;font-size:13px;font-weight:650;line-height:1.2}"
+    },
+    {
+      "name": "Box Front",
+      "kind": "custom",
+      "description": "The printed carton front in the app's own colours, with the studio's steel publisher band and a yellow starburst.",
+      "html": "<div class=\"ds-box\"><div class=\"ds-box__band\"><span>bhop^studio</span><span>for Mac</span></div><p class=\"ds-box__name\">Floodtide</p><p class=\"ds-box__tag\">Keeps the apps on your Mac up to date, from one place.</p><p class=\"ds-box__src\"><span>Checks</span><span>Sparkle</span><span>Homebrew</span><span>GitHub</span></p></div>",
+      "css": ".ds-box{position:relative;width:300px;height:395px;padding:0 24px;border-radius:2px;color:#fff;background:linear-gradient(172deg,var(--ft-1,#6d99f4),var(--ft-2,#4169e1) 48%,var(--ft-3,#2e4cc4));box-shadow:inset 2px 0 0 rgb(255 255 255/.28),inset -2px 0 0 rgb(0 0 0/.18),inset 0 2px 0 rgb(255 255 255/.3),0 20px 30px -16px rgb(18 19 17/.5);overflow:hidden}.ds-box p{margin:0}.ds-box__band{display:flex;justify-content:space-between;align-items:center;margin:0 -24px;padding:10px 24px;background:var(--steel,#121311);font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-variation-settings:'wdth' 90;font-weight:650;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.ds-box__band span:first-child{text-transform:none;letter-spacing:0;font-variation-settings:'wdth' 112;font-weight:750;font-size:14px}.ds-box__name{margin-top:150px;font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-weight:850;font-variation-settings:'wdth' 124;font-size:42px;line-height:.95;letter-spacing:-.03em}.ds-box__tag{margin-top:10px;font-size:15px;line-height:1.35;font-weight:500;color:rgb(255 255 255/.92)}.ds-box__src{position:absolute;left:24px;right:24px;bottom:18px;display:flex;gap:10px;padding-top:10px;border-top:1px solid rgb(255 255 255/.35);font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-variation-settings:'wdth' 86;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.ds-box__src span:first-child{color:rgb(255 255 255/.66)}"
+    },
+    {
+      "name": "Leaflet",
+      "kind": "card",
+      "refersTo": "leaflet",
+      "description": "The read me first card, folded in two and lying on the wall.",
+      "html": "<section class=\"ds-leaflet\"><div class=\"ds-leaflet__col\"><h2 class=\"ds-leaflet__h\">Read me first</h2><p class=\"ds-leaflet__p\">I'm Raf, and bhopstudio is me.</p><p class=\"ds-leaflet__sign\">Raf</p></div><div class=\"ds-leaflet__col\"><blockquote class=\"ds-leaflet__bq\">A line from the release notes, written on ruled lines.</blockquote><a class=\"ds-leaflet__more\" href=\"#\">Read every release note</a></div></section>",
+      "css": ".ds-leaflet{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:720px;background:var(--paper,#fafbf8);color:var(--ink,#121311);border-radius:2px;transform:rotate(-.6deg);box-shadow:0 2px 3px rgb(18 19 17/.12),0 28px 44px -20px rgb(18 19 17/.4)}.ds-leaflet::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:26px;margin-left:-13px;background:linear-gradient(90deg,transparent,rgb(18 19 17/.07) 48%,rgb(255 255 255/.9) 52%,transparent);pointer-events:none}.ds-leaflet__col{padding:40px;display:flex;flex-direction:column}.ds-leaflet__h{margin:0 0 22px;font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-weight:850;font-variation-settings:'wdth' 114;font-size:2rem;line-height:1;letter-spacing:-.02em}.ds-leaflet__p{margin:0;max-width:38ch;font-size:1.08rem;line-height:1.6}.ds-leaflet__sign{margin:22px 0 0;display:flex;align-items:center;gap:12px;font-family:var(--display,'Anybody','Arial Narrow',sans-serif);font-style:italic;font-weight:700;font-size:1.6rem}.ds-leaflet__sign::before{content:'';width:28px;height:2px;background:var(--ink,#121311)}.ds-leaflet__bq{margin:0;font-size:1.25rem;line-height:36px;font-weight:500;background:repeating-linear-gradient(180deg,transparent 0 35px,rgb(18 19 17/.14) 35px 36px)}.ds-leaflet__more{margin-top:26px;align-self:flex-start;color:inherit;font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.ds-leaflet__more:hover{text-decoration-color:var(--ink-2,#434942)}.ds-leaflet__more:focus-visible{outline:3px solid var(--ink,#121311);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Software Shelf",
+    "overview": "bhopstudio is a shelving unit in a shop. A black steel header sign carries the headline across the top; below it a bay of painted hardboard holds the words and a bay of perforated pegboard stands behind the product; a steel shelf lip runs the full width with a yellow price strip in its label channel; and each app is a printed carton box standing on the shelf, which the visitor can pick up and turn over. Every colour on the page is a material in that unit or ink printed on one of its boxes. Nothing is decoration that the shop would not physically contain.\n\nThe studio owns the unit: steel black, grey-green board and ticket yellow. The apps own their boxes: each box is printed in its own app's colours, with the studio's black spine and publisher band as the only studio print on it. Density is low and object-scaled: one box at poster scale per bay, a short intro, a name, two actions. Below the shelf, a folded paper leaflet (the \"read me first\" card from inside the box) carries the personal note and a quote from the release notes.\n\nThe world refuses the indie developer icon grid under a gradient hero. Apps are never tiles in a grid; they are objects with depth, a spine, a back panel and a price.",
+    "keyCharacteristics": [
+      "Rendered materials, not flat fills: brushed steel, painted hardboard, drilled pegboard and carton board fibre are raster textures under every surface.",
+      "One variable family (Anybody) runs from wide to condensed for every piece of lettering; the Mac system face does all reading.",
+      "The box is a real 3D object with six faces, a travelling shrink-wrap glare, and a floor shadow that turns with it.",
+      "Yellow belongs to the ticket, the caret and the highlighted half of the headline, and nothing else.",
+      "Steel frames everything: the sign, the uprights, the lip, the phone plinth."
+    ],
+    "rules": [
+      {
+        "name": "The Own Colours Rule",
+        "body": "An app's colours print only on that app's box. The studio's own surfaces (sign, bays, lip, leaflet, footer) wear steel, board, paper and yellow and never an app's palette.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Yellow Rule",
+        "body": "Ticket yellow marks price, the caret mark and the one highlighted phrase on the sign. It is never a background for a section, a button fill or a card.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Carries Role Rule",
+        "body": "Wide cuts (wdth 108 to 124) are for names and headlines; condensed cuts (wdth 70 to 90) are for prices, labels and anything squeezed into a strip. Never set a second display family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reading Face Rule",
+        "body": "Anything longer than a label is set in the system face. Anybody never sets a paragraph.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scales To Many Rule",
+        "body": "Another app is another box on the shelf and another label on the same strip, not a new section. The shelf grows sideways; the page does not change shape.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lit From Above Rule",
+        "body": "Every shadow falls downward and is soft. There are no hard offset shadows, no glows and no coloured shadows except an icon's own tint on its own box.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every new app on the shelf as its own printed box in its own colours, with the studio's black spine and publisher band.",
+      "**Do** give every app one label on the yellow strip beneath its box: name, terms, price, what it buys.",
+      "**Do** texture steel, board and carton with the raster materials in public/tex; a flat fill where a material should be reads as a mock-up.",
+      "**Do** set every piece of lettering in Anybody, choosing the width by role, and every paragraph in the system face.",
+      "**Do** keep light coming from above: soft downward shadows, highlights on top edges.",
+      "**Do** honour reduced motion: the box neither settles nor transitions, and hover nudges stop."
+    ],
+    "donts": [
+      "**Don't** lay apps out as an icon grid or cards under a gradient hero; the thesis refuses exactly that.",
+      "**Don't** use a gradient as a background of its own. Gradients in this system only model light on a material (steel sheen, the deck, a printed band).",
+      "**Don't** let an app's palette onto the studio's own surfaces (sign, bays, lip, leaflet, footer).",
+      "**Don't** use ticket yellow as a section fill, a button fill or a card.",
+      "**Don't** set a second display family or a system display face for headings.",
+      "**Don't** add hard offset shadows, glows or neon; this is a lit shop, not a neobrutalist poster.",
+      "**Don't** put small uppercase labels above headings; small uppercase lettering belongs to printed matter on the box and ticket and to attribution lines after content."
+    ]
+  }
+}

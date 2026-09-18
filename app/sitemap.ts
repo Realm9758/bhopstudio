@@ -8,9 +8,10 @@ import { site } from "@/content/site";
  * fragments rather than URLs. Fragments do not belong in a sitemap: Google
  * indexes the page, not the anchor.
  *
- * The Redock pages are not listed here. They are a separate deployment with its
- * own sitemap at /redock/sitemap.xml, declared alongside this one in robots.ts,
- * and duplicating them would create two sources of truth that drift.
+ * The product pages are not listed here. Each is a separate deployment with its
+ * own sitemap (/redock/sitemap.xml, /floodtide/sitemap.xml), declared alongside
+ * this one in robots.ts, and duplicating them would create two sources of truth
+ * that drift.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

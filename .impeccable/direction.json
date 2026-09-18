@@ -1,0 +1,109 @@
+{
+  "title": "bhopstudio: choose the visual world",
+  "question": "The roll dealt The Software Shelf. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Software Shelf",
+      "kicker": "THE ROLL",
+      "lineage": "boxed Mac software on a 1990s shop shelf",
+      "thesis": "bhopstudio is a shelf, and each app is a printed box on it; today there is one box, Floodtide.",
+      "palette": [
+        "#141414",
+        "#E4E7E2",
+        "#FFD23F",
+        "#3A6FE0"
+      ],
+      "materials": [
+        "printed carton board",
+        "steel shelf with a yellow price strip",
+        "shrink-wrap sheen"
+      ],
+      "viewport": "A black steel shelf across the page; the Floodtide box stands on it at poster size, front facing, with a yellow shelf-edge ticket reading \u00a310.99 once, 3 Macs. Drag or scroll turns the box to its back panel (what it does, system requirements). Wordmark bhop^studio and 'I make Mac apps' above the shelf.",
+      "risk": "Reads as retro costume if the box looks like a CSS cube instead of printed board."
+    },
+    {
+      "id": "challenger-teletext",
+      "label": "Teletext Service",
+      "lineage": "Ceefax and broadcast teletext magazines",
+      "thesis": "bhopstudio as a teletext service: P100 is the index, P201 is Floodtide, new apps get new page numbers.",
+      "palette": [
+        "#000000",
+        "#FFFF00",
+        "#00FFFF",
+        "#FFFFFF"
+      ],
+      "materials": [
+        "40 by 24 character grid",
+        "block-mosaic graphics",
+        "double-height headers"
+      ],
+      "viewport": "A 40-column teletext page: header counts page numbers, double-height yellow 'MAC APPS BY RAF', Floodtide's icon drawn in mosaic blocks, keyed page links.",
+      "risk": "Says television before it says Mac, so the page has to work harder to read as an app maker.",
+      "case": "Fuses cleanly for a British maker and grows by page number; loses a little on product clarity.",
+      "hero": "https://impeccable.style/worlds/cards/broadcast-programming-teletext-service-hero.webp"
+    },
+    {
+      "id": "challenger-deco",
+      "label": "Deco Cinema Lobby",
+      "lineage": "Art Deco picture palaces at premiere hour",
+      "thesis": "The studio as a picture house: Floodtide is Now Showing, and the marquee takes more titles later.",
+      "palette": [
+        "#101010",
+        "#C9A45C",
+        "#8E1B24",
+        "#F2E6CF"
+      ],
+      "materials": [
+        "lacquered black",
+        "brass sunbursts",
+        "marquee letters"
+      ],
+      "viewport": "A stepped marquee spelling NOW SHOWING: FLOODTIDE over velvet-rope crimson for the primary action.",
+      "risk": "Premiere theatrics oversell a small, plain-spoken utility.",
+      "case": "Fuses with effort: the marquee scales to more apps, but the tone fights 'say what is true'.",
+      "hero": "https://impeccable.style/worlds/cards/design-canon-deco-cinema-lobby-hero.webp"
+    },
+    {
+      "id": "challenger-pattern",
+      "label": "Sewing Pattern Envelope",
+      "lineage": "home sewing pattern envelopes and tissue",
+      "thesis": "Each app is a pattern envelope: views on the front, requirements tables on the back.",
+      "palette": [
+        "#E9D9B4",
+        "#1A1A1A",
+        "#C8323A",
+        "#9FB7C9"
+      ],
+      "materials": [
+        "manila tissue",
+        "drafting marks",
+        "gouache figures"
+      ],
+      "viewport": "A pattern envelope with Floodtide's screens as lettered views A, B, C and a yardage-style table of what it needs.",
+      "risk": "Mac users do not read a sewing pattern as software.",
+      "case": "Fuses poorly: strong front/back structure, weak audience identification.",
+      "hero": "https://impeccable.style/worlds/cards/fashion-folded-worlds-sewing-pattern-envelope-hero.webp"
+    }
+  ],
+  "reroll": true,
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "The indie Mac developer homepage, executed impeccably.",
+    "palette": [
+      "#FFFFFF",
+      "#1D1D1F",
+      "#6E6E73",
+      "#3A6FE0"
+    ],
+    "materials": [
+      "system type",
+      "large app icons",
+      "generous white space"
+    ],
+    "viewport": "Wordmark and one line up top, then Floodtide's big icon, name, one sentence and a Get it button, like Sindre Sorhus or Rogue Amoeba.",
+    "risk": "Looks like every other indie Mac page."
+  },
+  "steer": true
+}
