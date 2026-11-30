@@ -23,8 +23,8 @@ const display = Anybody({
 const CONTRACT = `<!--
 THESIS: bhopstudio is a shop shelf and every app is a printed box standing on it. Refuses the indie developer icon grid under a gradient hero.
 OWN-WORLD: grey-green perforated pegboard wall, black steel header sign and shelf lip, a yellow shelf-edge price ticket, printed carton boxes in each app's own colour with a black studio spine. Anybody from wide to condensed for all lettering, the Mac system face for reading.
-STORY: a visitor learns one person makes Mac apps, sees Floodtide as a real boxed product with a price, turns the box over to learn what it does, reads Raf's note, and goes to /floodtide.
-FIRST VIEWPORT: the black header sign carries the H1 across the top; below it the pegboard bay holds the intro and See Floodtide on the left and the Floodtide box at poster scale on the right, standing on the black shelf lip with the yellow ticket beneath it.
+STORY: a visitor learns a small studio makes Mac apps, sees Floodtide and Redock as real boxed products with prices, turns a box over to learn what it does, reads the studio's note, and goes to /floodtide or /redock.
+FIRST VIEWPORT: the black header sign carries the H1 across the top; below it the first shelf holds the intro and See Floodtide on the left and the Floodtide box at poster scale on the right, standing on the black shelf lip with the yellow ticket beneath it. The Redock shelf follows directly under it.
 FORM: The Software Shelf, grounded candidate 4 of 7, seed e304d934.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;

@@ -13,13 +13,13 @@ web
 
 ## Product Purpose
 
-bhopstudio.com is the home of one person who makes Mac apps. It is a single landing page, not a site: it says what bhopstudio is, shows the apps, and hands each visitor to the app's own page. Success is a visitor who arrives cold, understands in seconds that this is a Mac app maker, and clicks through to Floodtide.
+bhopstudio.com is the home of a small studio that makes Mac apps. It is a single landing page, not a site: it says what bhopstudio is, shows the apps, and hands each visitor to the app's own page. Success is a visitor who arrives cold, understands in seconds that this is a Mac app maker, and clicks through to an app.
 
-Right now the page lists one app: Floodtide. More apps will join later; the page must read as complete with one and grow to several without a redesign.
+The page lists two apps, each on its own shelf: Floodtide, then Redock (added 30 November 2026). More can join; every app is another shelf on the same unit, not a redesign.
 
 ## Positioning
 
-One person, making Mac apps, talking in the first person. The apps are small, careful utilities that explain themselves plainly. Floodtide is the proof: it reads each app's own update source (Sparkle feeds, Homebrew, GitHub Releases) instead of a hand-kept database, which is the thing that killed MacUpdater.
+A small studio making Mac apps, talking as "we" (changed from first person singular on 30 November 2026 at the owner's request). The apps are small, careful utilities that explain themselves plainly. Floodtide is the proof: it reads each app's own update source (Sparkle feeds, Homebrew, GitHub Releases) instead of a hand-kept database, which is the thing that killed MacUpdater.
 
 ## Operating Context
 
@@ -29,7 +29,7 @@ One person, making Mac apps, talking in the first person. The apps are small, ca
 ## Capabilities and Constraints
 
 - Next.js 16 App Router, TypeScript, plain CSS. Vercel project `bhopstudio`, deploys on push to `main` of github.com/Realm9758/bhopstudio.
-- The ZONES rewrites in `next.config.ts` (/redock, /ironclad, /floodtide) and the /uptide to /floodtide redirects must keep working. Redock and Ironclad stay reachable at their paths but are not listed on the page.
+- The ZONES rewrites in `next.config.ts` (/redock, /ironclad, /floodtide) and the /uptide to /floodtide redirects must keep working. Ironclad stays reachable at its path but is not listed on the page.
 - The `vibecoded-verification` meta tag in the root layout must stay (Ironclad's domain proof).
 - robots.ts and the sitemap keep declaring each product's own sitemap.
 - One page. No services, no contact form. The old AI automation and websites offer is retired.
@@ -39,14 +39,16 @@ One person, making Mac apps, talking in the first person. The apps are small, ca
 ## Brand Commitments
 
 - Name is written lowercase: **bhopstudio**. The caret (^) is the mark: the wordmark is bhop^studio and the favicon is a caret.
-- First person singular. The page speaks as Raf; contact is raf@bhopstudio.com, shown as a plain email link.
-- Floodtide's own identity (its blue app icon, its nautical chart site) belongs to Floodtide. The studio page shows the icon and screenshots as the app's, without adopting its palette as the studio's.
+- First person plural. The page speaks as "we"; the leaflet is signed by Raf and contact is raf@bhopstudio.com, shown as a plain email link.
+- Each app's own identity (Floodtide's blue icon and nautical chart site, Redock's graphite and blue icon) belongs to that app. The studio page shows the icon and screenshots as the app's, without adopting its palette as the studio's.
 
 ## Evidence on Hand
 
 - Floodtide app icon: `floodtide-icon-1024.png`, `floodtide-icon-512.png` in the Floodtide site's `public/`.
 - Real screenshots: `floodtide-updates.jpg` (1400x880, Updates page), `floodtide-allapps.jpg` (1100x696).
 - A short screen recording: `floodtide-pass.mp4` with `floodtide-pass-poster.jpg`.
+- Redock facts that may be stated: a window manager for the Mac; snaps windows by keyboard shortcut or by dragging to a screen edge; saves a layout across displays and restores it when the same displays reconnect (Pro); clipboard history; free to use, with a 14-day trial of everything in Pro, no card or account; £4.99 once for 3 Macs, all future updates; runs on macOS 13 or later, Apple silicon and Intel. Source: `PRODUCT.md` and the hero in the Redock site repo (window-snap-pro-site).
+- Redock app icon from the app's asset catalogue; `redock-snapping.webp` is a real capture of the Snapping settings in Redock 1.9.4.
 - No testimonials, press quotes, customer counts or download figures are confirmed for this page. Do not invent or quote any.
 
 ## Product Principles

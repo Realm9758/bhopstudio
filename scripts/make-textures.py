@@ -10,6 +10,7 @@ holes sit on the tile's own grid. Outputs are PNG; convert with cwebp after
 - pegboard.png   painted hardboard, one drilled hole per 24 CSS px, 2x.
 - panel.png      the same hardboard with no holes, for the plain back panel.
 - steel.png      dark brushed steel for the header sign and the shelf lip.
+- <app>-front.png  each app's printed box front (Floodtide, Redock).
 - board.png      carton board fibre, mid grey, laid over the printed box faces
                  with soft-light so it shows in the ink without shifting it.
 """
@@ -152,5 +153,59 @@ for cx0, cy0 in [(0, 0), (FW, 0), (0, FH), (FW, FH)]:
     wear = np.clip(1 - dist / 22, 0, 1) ** 2 * (0.55 + 0.45 * np.clip(fibre + 0.5, 0, 1))
     col = col * (1 - wear[:, :, None]) + board_grey * wear[:, :, None]
 save("floodtide-front.png", col)
+
+# --- the Redock box front, printed on board --------------------------------------
+# Redock's icon is a screen with its left half filled. The box front is that
+# same drawing at poster size: graphite board, a screen outline, and the left
+# half printed in Redock's blue, where the icon sits. The right half stays
+# empty for the sticker.
+
+
+def rrect(x0, y0, x1, y1, r):
+    """Coverage of a rounded rectangle, antialiased over one pixel."""
+    cxm, cym = (x0 + x1) / 2, (y0 + y1) / 2
+    qx = np.abs(fx - cxm) - ((x1 - x0) / 2 - r)
+    qy = np.abs(fy - cym) - ((y1 - y0) / 2 - r)
+    dist = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r
+    return np.clip(0.5 - dist, 0, 1)
+
+
+def ramp(stops, t):
+    out = np.zeros(t.shape + (3,))
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        m = (t >= t0) & (t <= t1)
+        k = ((t - t0) / (t1 - t0))[m][:, None]
+        out[m] = np.array(c0) * (1 - k) + np.array(c1) * k
+    return out
+
+
+# graphite, lit from the top left: #414b5e, #2b3240 at 48%, #1c212b
+col = ramp([(0.0, (65, 75, 94)), (0.48, (43, 50, 64)), (1.0, (28, 33, 43))], t)
+col += hl[:, :, None] * 20
+
+# the screen: a 5 px outline (CSS px; everything here is drawn at 2x)
+outer = rrect(24, 112, 696, 504, 36)
+inner = rrect(34, 122, 686, 494, 27)
+ring = np.clip(outer - inner, 0, 1)
+glass = inner * 0.10  # the empty half: a shade lighter than the board
+col = col * (1 - glass[:, :, None]) + np.array([120, 140, 180]) * glass[:, :, None]
+# the snapped half: #5b93ff down to #2f6bf0
+fill = rrect(44, 132, 360, 484, 20)
+ft = np.clip((fy - 132) / (484 - 132), 0, 1)
+blue = ramp([(0.0, (91, 147, 255)), (1.0, (47, 107, 240))], ft)
+col = col * (1 - fill[:, :, None]) + blue * fill[:, :, None]
+line = np.array([59, 125, 255])
+col = col * (1 - ring[:, :, None] * 0.85) + line * (ring[:, :, None] * 0.85)
+
+col *= (1 + fibre[:, :, None] * 0.07 + inkm[:, :, None] * 0.035)
+col += (np.clip(1 - fx / edge, 0, 1) * 40)[:, :, None]
+col += (np.clip(1 - fy / edge, 0, 1) * 34)[:, :, None]
+col -= (np.clip(1 - (FW - 1 - fx) / edge, 0, 1) * 30)[:, :, None]
+for cx0, cy0 in [(0, 0), (FW, 0), (0, FH), (FW, FH)]:
+    dist = np.hypot(fx - cx0, fy - cy0)
+    wear = np.clip(1 - dist / 22, 0, 1) ** 2 * (0.55 + 0.45 * np.clip(fibre + 0.5, 0, 1))
+    col = col * (1 - wear[:, :, None]) + board_grey * wear[:, :, None]
+save("redock-front.png", col)
+
 
 print("wrote", sorted(os.listdir(OUT)))

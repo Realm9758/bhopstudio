@@ -7,9 +7,10 @@ import Logo from "@/components/Logo";
 import { Arrow, Caret, Check, Turn } from "@/components/Icons";
 
 /**
- * The shelving unit: header sign, two back panels (plain behind the words,
- * pegboard behind the box), the app's box, and the shelf lip with its yellow
- * price strip. On phones a lower bay carries the app's copy under the lip.
+ * The shelving unit: the header sign, then one shelf per app. Each shelf has
+ * two back panels (plain behind the words, pegboard behind the box), the
+ * app's box, and the shelf lip with its yellow price strip. On phones a lower
+ * bay carries the app's copy under the lip.
  *
  * The box is a real 3D object. Its angle lives in one number, fed to CSS as
  * --a (a registered property, so it transitions and the shrink-wrap glare
@@ -42,7 +43,44 @@ function snap(a: number) {
 
 const isBack = (a: number) => mod(snap(a) - FRONT, 360) !== 0;
 
-export default function Shelf({ app }: { app: App }) {
+export default function Shelf() {
+  const last = site.apps.length - 1;
+
+  return (
+    <section className="unit" aria-labelledby="headline">
+      {/* ------------------------------------------------ header sign */}
+      <header className="sign">
+        <div className="sign__row">
+          <Logo className="logo--sign" />
+          <a className="sign__mail" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </div>
+        <h1 className="sign__h1" id="headline">
+          {site.hero.headline[0]} <span className="sign__hi">{site.hero.headline[1]}</span>
+        </h1>
+      </header>
+
+      {site.apps.map((app, i) => (
+        <Bay key={app.id} app={app} first={i === 0} last={i === last} depth={site.apps.length - i} />
+      ))}
+    </section>
+  );
+}
+
+/** One shelf of the unit: an app's words, its box, and its label on the lip. */
+function Bay({
+  app,
+  first,
+  last,
+  depth,
+}: {
+  app: App;
+  first: boolean;
+  last: boolean;
+  /** Stacking order: each shelf stands in front of the one below it, so its lip casts down. */
+  depth: number;
+}) {
   const [angle, setAngle] = useState(FRONT);
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{ x: number; a: number; moved: boolean } | null>(null);
@@ -114,29 +152,19 @@ export default function Shelf({ app }: { app: App }) {
   const b = app.back;
 
   return (
-    <section className="unit" aria-labelledby="headline">
-      {/* ------------------------------------------------ header sign */}
-      <header className="sign">
-        <div className="sign__row">
-          <Logo className="logo--sign" />
-          <a className="sign__mail" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-        </div>
-        <h1 className="sign__h1" id="headline">
-          {site.hero.headline[0]} <span className="sign__hi">{site.hero.headline[1]}</span>
-        </h1>
-      </header>
-
+    <div className="bay" style={{ zIndex: depth }} aria-labelledby={`name-${app.id}`} role="group">
       {/* ------------------------------------------------ back panels */}
       <div className="panel panel--plain" aria-hidden="true" />
       <div className="panel panel--peg" aria-hidden="true" />
       <div className="panel panel--lower" aria-hidden="true" />
 
-      <p className="lede">{site.hero.body}</p>
+      {/* the studio's introduction stands in the first bay only */}
+      {first && <p className="lede">{site.hero.body}</p>}
 
       <div className="prod">
-        <h2 className="prod__name">{app.name}</h2>
+        <h2 className="prod__name" id={`name-${app.id}`}>
+          {app.name}
+        </h2>
         <p className="prod__p">{app.summary}</p>
         <div className="prod__actions">
           <a className="btn" href={app.href}>
@@ -161,6 +189,7 @@ export default function Shelf({ app }: { app: App }) {
           id={`box-${app.id}`}
           ref={boxRef}
           className="box"
+          data-app={app.id}
           data-dragging={dragging || undefined}
           data-turned={turned || undefined}
           style={{ "--a": angle } as React.CSSProperties}
@@ -192,14 +221,14 @@ export default function Shelf({ app }: { app: App }) {
                 alt=""
                 width={512}
                 height={512}
-                priority
+                priority={first}
                 draggable={false}
               />
               <p className="front__name">{app.name}</p>
               <p className="front__tag">{app.tagline}</p>
               <p className="front__sources">
-                <span>Checks</span>
-                {app.sources.map((s) => (
+                <span>{app.foot.label}</span>
+                {app.foot.items.map((s) => (
                   <span key={s}>{s}</span>
                 ))}
               </p>
@@ -302,7 +331,7 @@ export default function Shelf({ app }: { app: App }) {
         <p className="ticket__note">{app.priceNote}</p>
       </div>
 
-      <div className="plinth" aria-hidden="true" />
-    </section>
+      {last && <div className="plinth" aria-hidden="true" />}
+    </div>
   );
 }

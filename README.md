@@ -1,7 +1,8 @@
 # bhopstudio.com
 
-One page: I make Mac apps. The page is a shop shelf, and each app is a printed
-box standing on it. Today there is one box, Floodtide.
+One page: we make Mac apps. The page is a shop shelving unit, and each app is a
+printed box standing on its own shelf. Today there are two boxes, Floodtide and
+Redock.
 
 Next.js 16 (App Router) · TypeScript · plain CSS · no UI framework.
 
@@ -20,7 +21,7 @@ npm run build    # production build
 | Path | What |
 |---|---|
 | `content/site.ts` | **All copy**, including each app's box, price label and back panel. Edit text here, never in the components. |
-| `components/Shelf.tsx` | The shelving unit and the 3D box: drag it, tap it, or use the button to turn it over. |
+| `components/Shelf.tsx` | The shelving unit: the header sign, then one shelf (`Bay`) per app with its 3D box. Drag a box, tap it, or use the button to turn it over. |
 | `app/page.tsx` | Page order: the shelf, the Read Me First leaflet, the footer. |
 | `app/globals.css` | The whole look, materials at the top. |
 | `scripts/make-textures.py` | Renders the pegboard, panel, steel and carton textures into `public/tex/`. |
@@ -29,14 +30,14 @@ npm run build    # production build
 
 ## Adding an app
 
-1. Add an entry to `apps` in `content/site.ts` (name, icon in `public/`, price, back panel).
+1. Add an entry to `apps` in `content/site.ts` (name, icon and a real screenshot in `public/`, price, back panel). Every entry gets its own shelf, in order.
 2. Add its path to `ZONES` in `next.config.ts`, or the link is a 404.
-3. The page renders `apps[0]` on the shelf today; a second box needs `Shelf` to map over `apps`.
+3. Give the box its colours: a `.box[data-app="<id>"]` rule in `app/globals.css`, and a printed front in `scripts/make-textures.py` (convert the PNG with `cwebp`).
 
 ## Keeping it true
 
-The Floodtide facts on the box and the price strip (price, trial, requirements)
-are copied from the Floodtide site. When they change there, change them in
+The facts on each box and price strip (price, trial, requirements) are copied
+from that app's own site. When they change there, change them in
 `content/site.ts`. No reviews, counts or customers appear on this page unless
 they are real.
 

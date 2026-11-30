@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <main>
-        <Shelf app={site.apps[0]} />
+        <Shelf />
 
         {/* The card that came folded inside the box. */}
         <section className="leaflet" aria-labelledby="readme">

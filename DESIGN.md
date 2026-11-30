@@ -1,6 +1,6 @@
 ---
 name: bhopstudio
-description: One person's Mac apps, each a printed box standing on a shop shelf.
+description: A small studio's Mac apps, each a printed box standing on its own shelf of a shop unit.
 colors:
   steel: "#121311"
   steel-3: "#2c2f2b"
@@ -16,6 +16,13 @@ colors:
   ft-2: "#4169e1"
   ft-3: "#2e4cc4"
   ft-4: "#243c9e"
+  rd-1: "#5b93ff"
+  rd-2: "#3b7dff"
+  rd-3: "#2563eb"
+  rd-4: "#1d4fd0"
+  rd-g1: "#414b5e"
+  rd-g2: "#2b3240"
+  rd-g3: "#1c212b"
 typography:
   display:
     fontFamily: "Anybody, Arial Narrow, sans-serif"
@@ -116,7 +123,7 @@ components:
 
 **Creative North Star: "The Software Shelf"**
 
-bhopstudio is a shelving unit in a shop. A black steel header sign carries the headline across the top; below it a bay of painted hardboard holds the words and a bay of perforated pegboard stands behind the product; a steel shelf lip runs the full width with a yellow price strip in its label channel; and each app is a printed carton box standing on the shelf, which the visitor can pick up and turn over. Every colour on the page is a material in that unit or ink printed on one of its boxes. Nothing is decoration that the shop would not physically contain.
+bhopstudio is a shelving unit in a shop. A black steel header sign carries the headline across the top; below it a bay of painted hardboard holds the words and a bay of perforated pegboard stands behind the product; a steel shelf lip runs the full width with a yellow price strip in its label channel; and each app is a printed carton box standing on the shelf, which the visitor can pick up and turn over. The unit has one shelf per app, stacked under the one sign. Every colour on the page is a material in that unit or ink printed on one of its boxes. Nothing is decoration that the shop would not physically contain.
 
 The studio owns the unit: steel black, grey-green board and ticket yellow. The apps own their boxes: each box is printed in its own app's colours, with the studio's black spine and publisher band as the only studio print on it. Density is low and object-scaled: one box at poster scale per bay, a short intro, a name, two actions. Below the shelf, a folded paper leaflet (the "read me first" card from inside the box) carries the personal note and a quote from the release notes.
 
@@ -142,7 +149,9 @@ A near-black steel and grey-green board unit with one loud yellow, and each app'
 - **Ticket Yellow** (ticket): the continuous price strip along the lip, the caret in the wordmark and on every spine, the second half of the headline on the sign, the starburst sticker on the box front, hover text on steel, text selection, and the focus ring on the sign.
 
 ### Tertiary (per app, box only)
-- **Floodtide Blue** (ft-1 to ft-4): Floodtide's own blue, taken from its icon. It prints the box front art, the top face, the right side, the back panel's header band and the check marks on the back. Each future app brings its own four-step set (`--<app>-1` to `--<app>-4`) printed the same way.
+- **Floodtide Blue** (ft-1 to ft-4): Floodtide's own blue, taken from its icon. It prints the box front art, the top face, the right side, the back panel's header band and the check marks on the back.
+- **Redock Blue and Graphite** (rd-1 to rd-4, rd-g1 to rd-g3): taken from Redock's icon. Graphite prints the box front and top; the front art is the icon's own drawing at poster size, a screen outline with its left half filled blue. Blue prints the right side, the back panel's header band and the check marks.
+- Each box reads its print from six properties on `.box` (`--b-front`, `--b-top`, `--b-band`, `--b-side`, `--b-mark`, `--b-icon-shadow`), set per app with `.box[data-app="<id>"]`. A future app brings its own set the same way.
 
 ### Neutral
 - **Grey-Green Wall** (wall): the room the unit stands in; the page background above and below the unit and behind the leaflet.
@@ -181,13 +190,13 @@ A near-black steel and grey-green board unit with one loud yellow, and each app'
 
 ## Layout
 
-The desktop unit is a two-column grid, max 1320px, columns 0.9fr and 1.1fr, rows: sign across both columns; intro and app copy on the left over a plain hardboard panel; the box on the right over pegboard; the lip across both. A slotted steel upright (post, 16px; 10px under 560px) stands at each end and one between the bays. Text in the bays is inset by post plus gutter. The box sits centred in its bay, set back 22px from the lip so it stands on the steel deck, and the yellow strip runs the whole length of the lip with the app's own label printed on it beneath its box.
+The desktop unit is max 1320px: the sign, then one bay per app. Each bay is a two-column grid, columns 0.9fr and 1.1fr: the app copy on the left over a plain hardboard panel (with the studio intro above it in the first bay only); the box on the right over pegboard; the lip across both. Each bay stacks in front of the one below, so its lip casts a shadow down onto the next shelf. A slotted steel upright (post, 16px; 10px under 560px) stands at each end and one between the bays. Text in the bays is inset by post plus gutter. The box sits centred in its bay, set back 22px from the lip so it stands on the steel deck, and the yellow strip runs the whole length of the lip with the app's own label printed on it beneath its box.
 
-Below 980px the unit stacks into one column: sign, plain bay with the intro, pegboard bay with the box (separated by a steel rail), the lip with its label, then a lower plain bay carrying the app's name, actions and summary, closed by a 26px steel plinth. The box scales by zoom (0.86, then 0.68 under 560px) rather than being redrawn. Actions come straight after the name on phones, before the summary.
+Below 980px each bay stacks into one column: plain bay with the intro (first bay only), pegboard bay with the box (separated by a steel rail), the lip with its label, then a lower plain bay carrying the app's name, actions and summary. A 26px steel plinth closes the last bay. The box scales by zoom (0.86, then 0.68 under 560px) rather than being redrawn. Actions come straight after the name on phones, before the summary.
 
 The leaflet follows the unit with a generous gap (clamp(120px, 11vw, 140px)), max 1040px, two columns with a fold down the middle; one column on phones with a dashed tear line between the halves. The footer is a single ruled line at the unit's width.
 
-**The Scales To Many Rule.** Another app is another box on the shelf and another label on the same strip, not a new section. The shelf grows sideways; the page does not change shape.
+**The Scales To Many Rule.** Another app is another shelf on the same unit, with its own box and its own label on that shelf's strip. The unit grows downward one shelf at a time; a box keeps its poster scale and the page does not change shape.
 
 ## Elevation & Depth
 
@@ -235,7 +244,7 @@ There is no nav bar. The sign's wordmark and email, and the footer's app links, 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every new app on the shelf as its own printed box in its own colours, with the studio's black spine and publisher band.
+- **Do** give every new app its own shelf and its own printed box in its own colours, with the studio's black spine and publisher band.
 - **Do** give every app one label on the yellow strip beneath its box: name, terms, price, what it buys.
 - **Do** texture steel, board and carton with the raster materials in public/tex; a flat fill where a material should be reads as a mock-up.
 - **Do** set every piece of lettering in Anybody, choosing the width by role, and every paragraph in the system face.
